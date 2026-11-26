@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e12" />
+  <title>Lapstory — Race Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Lapstory home"><span class="brand-mark">L</span><span>LAP<span class="muted"> / STORY</span></span></a>
+      <div class="event"><span class="live-dot"></span><span>DEMO SESSION</span><i></i><strong>MONACO CIRCUIT</strong></div>
+      <div class="top-actions"><button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button><button class="avatar" title="Demo profile">JD</button></div>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div><div class="eyebrow">REPLAY SANDBOX <span>/</span> SIMULATED SESSION</div><h1>MONACO <em>CIRCUIT</em></h1></div>
+        <div class="session-chip" id="sessionBadge"><span>●</span> DEMO MODEL <b>·</b> 78 LAPS</div>
+      </section>
+
+      <nav class="mode-switch" aria-label="Replay mode"><button class="mode-tab active" data-mode="race">RACE REPLAY</button><button class="mode-tab" data-mode="qualifying">QUALIFYING</button></nav>
+
+      <section class="race-grid" id="raceView">
+        <div class="main-column">
+          <article class="track-card panel">
+            <div class="card-top"><div><div class="eyebrow">REPLAY PREVIEW <span class="red-pip"></span></div><div class="track-title">Circuit de Monaco <small>3.337 KM</small></div></div><button class="subtle-button" id="cameraBtn">⌖ &nbsp; TRACK VIEW</button></div>
+            <div class="track-wrap">
+              <svg class="track-svg" viewBox="0 0 800 430" role="img" aria-label="Animated race replay showing driver positions on the Monaco circuit">
+                <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <path class="track-shadow" d="M161 304 C120 286 116 237 142 202 L206 127 C232 96 266 93 299 108 L377 142 C408 155 437 141 462 115 L514 65 C541 39 574 51 579 85 L591 163 C596 193 629 209 658 192 L685 174 C714 157 737 178 725 210 L696 288 C686 321 653 333 620 318 L554 288 C523 274 498 282 474 306 L431 350 C407 376 377 369 367 337 L354 296 C344 267 316 254 290 270 L238 303 C214 318 187 320 161 304 Z"/>
+                <path class="track-line" id="trackLine" d="M161 304 C120 286 116 237 142 202 L206 127 C232 96 266 93 299 108 L377 142 C408 155 437 141 462 115 L514 65 C541 39 574 51 579 85 L591 163 C596 193 629 209 658 192 L685 174 C714 157 737 178 725 210 L696 288 C686 321 653 333 620 318 L554 288 C523 274 498 282 474 306 L431 350 C407 376 377 369 367 337 L354 296 C344 267 316 254 290 270 L238 303 C214 318 187 320 161 304 Z"/>
+                <path class="track-center" d="M161 304 C120 286 116 237 142 202 L206 127 C232 96 266 93 299 108 L377 142 C408 155 437 141 462 115 L514 65 C541 39 574 51 579 85 L591 163 C596 193 629 209 658 192 L685 174 C714 157 737 178 725 210 L696 288 C686 321 653 333 620 318 L554 288 C523 274 498 282 474 306 L431 350 C407 376 377 369 367 337 L354 296 C344 267 316 254 290 270 L238 303 C214 318 187 320 161 304 Z"/>
+                <g class="map-labels"><text x="149" y="225">SAINTE DÉVOTE</text><text x="257" y="82">CASINO</text><text x="545" y="35">MIRABEAU</text><text x="649" y="151">TUNNEL</text><text x="654" y="355">TABAC</text><text x="349" y="397">LA RASCASSE</text><text x="81" y="337">START / FINISH</text></g>
+                <g id="cars"></g>
+                <g class="drs"><line x1="164" y1="307" x2="225" y2="307"/><text x="182" y="324">DRS ZONE</text></g>
+                <g class="sc-marker" id="safetyCar"><circle r="7"/><text x="11" y="4">SC</text></g>
+              </svg>
+              <div class="map-scale"><span>SCHEMATIC TRACK MAP</span><span>43°44′ N &nbsp; 7°25′ E</span></div>
+            </div>
+            <div class="replay-controls">
+              <button class="play-button" id="playBtn" aria-label="Pause replay">Ⅱ</button>
+              <button class="skip-button" id="backBtn" aria-label="Rewind 5 seconds" title="Back 5 seconds">↶<small>5s</small></button>
+              <button class="skip-button" id="forwardBtn" aria-label="Forward 5 seconds" title="Forward 5 seconds">↷<small>5s</small></button>
+              <div class="timeline-block"><div class="timeline-labels"><span id="clock">01:24:36.200</span><span id="lapLabel">LAP 42 / 78</span></div><input id="timeline" type="range" min="0" max="100" value="54" aria-label="Replay timeline" /></div>
+              <select class="speed-button" id="speedSelect" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+              <button class="fullscreen-button" id="fullscreenBtn" aria-label="Fullscreen">⛶</button>
+            </div>
+          </article>
+
+          <div class="telemetry-row">
+            <article class="panel telemetry-card"><div class="card-top compact"><div><div class="eyebrow">TELEMETRY <span class="selection">● <span id="selectedName">VER</span></span></div><div class="telemetry-title">On-board data</div></div><div class="tabs"><button class="active">SPEED</button><button>THROTTLE</button><button>BRAKE</button></div></div><div class="chart-head"><span>KM/H</span><span>SECTOR 2 <b>·</b> LAP 42</span></div><svg class="chart" viewBox="0 0 700 160" preserveAspectRatio="none" aria-label="Selected driver speed telemetry chart"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1444c" stop-opacity=".28"/><stop offset="1" stop-color="#f1444c" stop-opacity="0"/></linearGradient></defs><path class="chart-grid" d="M0 30H700M0 70H700M0 110H700M0 150H700"/><path id="chartArea" class="chart-area"/><path id="chartLine" class="chart-line"/><line id="chartCursor" x1="368" y1="8" x2="368" y2="150"/><circle id="chartDot" cx="368" cy="70" r="4"/></svg><div class="chart-axis"><span>0:00</span><span>0:20</span><span>0:40</span><span>1:00</span><span>1:20</span><span>1:40</span></div></article>
+            <article class="panel conditions-card"><div class="eyebrow">TRACK CONDITIONS</div><div class="weather"><span class="weather-icon">☀</span><div><strong>DRY</strong><small>Clear skies</small></div><span class="temp">24°<small> AIR</small></span></div><div class="condition-list"><div><span>TRACK TEMP</span><b>38° C</b></div><div><span>WIND</span><b>8 <small>KM/H ↗</small></b></div><div><span>HUMIDITY</span><b>62%</b></div></div></article>
+          </div>
+        </div>
+
+        <aside class="panel leaderboard"><div class="leader-head"><div><div class="eyebrow">SIMULATED TIMING</div><h2>DEMO ORDER</h2></div><div class="menu-anchor"><button class="dots" id="leaderMenuBtn" aria-label="Timing options" aria-expanded="false">•••</button><div class="leader-menu" id="leaderMenu" hidden><button data-sort="position">Sort by position</button><button data-sort="gap">Sort by gap</button><button data-sort="speed">Sort by speed</button></div></div></div><div class="leader-meta"><span id="sortLabel">POS <b>DRIVER</b></span><span>GAP / INTERVAL</span></div><div id="driverList" class="driver-list"></div><div class="leader-footer"><span><i class="tyre soft"></i> SOFT</span><span><i class="tyre medium"></i> MEDIUM</span><span><i class="tyre hard"></i> HARD</span></div></aside>
+      </section>
+
+      <section class="bottom-row" id="raceExtras"><article class="panel race-control"><div class="bottom-head"><div><div class="eyebrow">SIMULATED RACE CONTROL</div><h2>SESSION EVENTS</h2></div><button class="subtle-button" id="allMessagesBtn" aria-expanded="false">ALL MESSAGES ↗</button></div><div class="event-feed" id="eventFeed" aria-live="polite"></div></article><article class="panel quick-stats"><div class="eyebrow">DEMO SESSION SNAPSHOT</div><div class="stats-grid"><div><small>SAFETY CAR</small><b>1 <i>DEPLOYMENT</i></b></div><div><small>FASTEST LAP</small><b>1:14.165 <i class="purple">HAM · DEMO</i></b></div><div><small>OVERTAKES</small><b>12 <i>SO FAR</i></b></div><div><small>RETIREMENTS</small><b>1 <i>CAR OUT</i></b></div></div></article></section>
+
+      <section class="qualifying-view" id="qualifyingView" hidden>
+        <article class="panel qualifying-panel">
+          <div class="qualifying-head"><div><div class="eyebrow">SIMULATED SESSION <span class="red-pip"></span></div><h2>QUALIFYING TELEMETRY</h2><p>Lap traces are illustrative demo data.</p></div><div class="qualifying-selectors"><label>DRIVER<select id="qualDriver"><option value="VER">VER · Verstappen</option><option value="LEC">LEC · Leclerc</option><option value="NOR">NOR · Norris</option><option value="HAM">HAM · Hamilton</option></select></label><label>RUN<select id="qualLap"><option value="1">BEST LAP</option><option value="2">PREVIOUS LAP</option></select></label></div></div>
+          <div class="qualifying-stats"><div><small>BEST LAP</small><b id="qualLapTime">1:10.864</b></div><div><small>SECTOR 1</small><b id="qualS1">18.204</b></div><div><small>SECTOR 2</small><b id="qualS2">27.118</b></div><div><small>SECTOR 3</small><b id="qualS3">25.542</b></div><div><small>TOP SPEED</small><b id="qualTopSpeed">289 <i>KM/H</i></b></div></div>
+          <div class="qualifying-content"><div class="qualifying-track"><div class="eyebrow">LAP DISTANCE <span>·</span> 3.337 KM</div><svg viewBox="0 0 800 430" role="img" aria-label="Schematic circuit map with selected qualifying lap trace"><path class="qual-track-base" d="M161 304 C120 286 116 237 142 202 L206 127 C232 96 266 93 299 108 L377 142 C408 155 437 141 462 115 L514 65 C541 39 574 51 579 85 L591 163 C596 193 629 209 658 192 L685 174 C714 157 737 178 725 210 L696 288 C686 321 653 333 620 318 L554 288 C523 274 498 282 474 306 L431 350 C407 376 377 369 367 337 L354 296 C344 267 316 254 290 270 L238 303 C214 318 187 320 161 304 Z"/><path id="qualTrackProgress" class="qual-track-progress" pathLength="100" d="M161 304 C120 286 116 237 142 202 L206 127 C232 96 266 93 299 108 L377 142 C408 155 437 141 462 115 L514 65 C541 39 574 51 579 85 L591 163 C596 193 629 209 658 192 L685 174 C714 157 737 178 725 210 L696 288 C686 321 653 333 620 318 L554 288 C523 274 498 282 474 306 L431 350 C407 376 377 369 367 337 L354 296 C344 267 316 254 290 270 L238 303 C214 318 187 320 161 304 Z"/><circle id="qualCar" r="8" cx="161" cy="304"/></svg><div class="qualifying-track-foot"><span>OUT LAP</span><span id="qualDistance">0.00 KM</span><span>START / FINISH</span></div></div>
+            <div class="qualifying-chart"><div class="qual-tabs" role="tablist"><button class="active" data-channel="speed">SPEED</button><button data-channel="gear">GEAR</button><button data-channel="throttle">THROTTLE</button><button data-channel="brake">BRAKE</button></div><div class="qual-chart-labels"><span id="qualUnit">KM/H</span><span id="qualCorner">TURN 1</span></div><svg class="qual-chart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Qualifying telemetry trace"><defs><linearGradient id="qualFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1444c" stop-opacity=".28"/><stop offset="1" stop-color="#f1444c" stop-opacity="0"/></linearGradient></defs><path class="qual-grid" d="M0 25H700M0 67H700M0 109H700M0 151H700M0 193H700"/><path id="qualArea" class="qual-area"/><path id="qualCompareLine" class="qual-compare-line"/><path id="qualLine" class="qual-line"/><line id="qualCursor" x1="0" y1="8" x2="0" y2="195"/><circle id="qualDot" cx="0" cy="100" r="4"/></svg><div class="qual-chart-axis"><span>0.0 KM</span><span>0.7 KM</span><span>1.4 KM</span><span>2.1 KM</span><span>2.8 KM</span><span>3.3 KM</span></div><label class="compare-toggle"><input id="compareLap" type="checkbox"><span>Compare previous lap</span></label><div class="qual-controls"><button id="qualPlayBtn" aria-label="Play qualifying lap">▶</button><input id="qualSeek" type="range" min="0" max="100" value="0" aria-label="Qualifying lap position"><span id="qualDelta">PREVIOUS LAP DELTA&nbsp; +0.186s</span></div></div></div>
+        </article>
+      </section>
+      <footer><span>LAPSTORY <i>·</i> RACE REPLAY DASHBOARD</span><span>RACE CONTROL <i>·</i> TELEMETRY <i>·</i> QUALIFYING</span></footer>
+    </main>
+  </div>
+  <dialog class="settings-dialog" id="settingsDialog"><form method="dialog"><div class="dialog-head"><div><div class="eyebrow">PREFERENCES</div><h2>REPLAY SETTINGS</h2></div><button class="dialog-close" aria-label="Close settings">×</button></div><label class="setting-row"><span><b>Driver tags</b><small>Show driver initials on the circuit</small></span><input id="driverTagsToggle" type="checkbox" checked></label><label class="setting-row"><span><b>DRS zone</b><small>Show the schematic DRS marker</small></span><input id="drsToggle" type="checkbox" checked></label><div class="dialog-foot">Preferences apply to this replay view.</div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
+
